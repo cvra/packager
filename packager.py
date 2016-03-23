@@ -224,7 +224,13 @@ def parse_args(args=None):
     """
     description = "Download package dependencies and creates build files."
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument('--submodules', dest='download_method', action='store_const', const=submodule_add, default=clone)
+    parser.add_argument('--submodules',
+                        dest='download_method',
+                        action='store_const',
+                        const=submodule_add,
+                        default=clone,
+                        help='Register dependencies as submodules instead of cloning them.'
+                        )
 
     return parser.parse_args(args=args)
 
